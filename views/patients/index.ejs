@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Pasien - Sistem Rumah Sakit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+        
+        .navbar-custom {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .navbar-custom .navbar-brand { color: white !important; font-weight: 700; font-size: 1.5rem; }
+        .navbar-custom .nav-link { color: rgba(255,255,255,0.8) !important; font-weight: 500; padding: 0.5rem 1rem; border-radius: 8px; transition: all 0.3s ease; }
+        .navbar-custom .nav-link:hover { color: white !important; background: rgba(255,255,255,0.15); }
+        .navbar-custom .nav-link.active { color: white !important; background: rgba(255,255,255,0.2); }
+        .user-avatar {
+            width: 35px; height: 35px; border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600;
+        }
+        .container-custom { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem; }
+        
+        .card-custom {
+            background: white; border-radius: 12px; padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .table-custom {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            background: white; border-radius: 12px; overflow: hidden;
+        }
+        .table-custom thead {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+        }
+        .table-custom thead th { padding: 1rem 1.5rem; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; }
+        .table-custom tbody tr { transition: all 0.3s ease; }
+        .table-custom tbody tr:hover { background: #f1f5f9; }
+        .table-custom tbody td { padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        
+        .btn-custom {
+            padding: 0.6rem 1.5rem; border-radius: 8px; font-weight: 600;
+            border: none; transition: all 0.3s ease; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px;
+            text-decoration: none; font-size: 0.95rem;
+        }
+        .btn-custom:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .btn-primary-custom { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: white; }
+        .btn-primary-custom:hover { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); color: white; }
+        .btn-success-custom { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; }
+        .btn-success-custom:hover { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: white; }
+        .btn-warning-custom { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; }
+        .btn-warning-custom:hover { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: white; }
+        .btn-danger-custom { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; }
+        .btn-danger-custom:hover { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; }
+        .btn-secondary-custom { background: #64748b; color: white; }
+        .btn-secondary-custom:hover { background: #475569; color: white; }
+        .btn-sm-custom { padding: 0.3rem 0.8rem; font-size: 0.8rem; }
+        
+        .badge-custom { padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .badge-approved { background: #d1fae5; color: #065f46; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        
+        .dropdown-menu { border: none; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-radius: 12px; padding: 0.5rem; }
+        .dropdown-item { border-radius: 8px; padding: 0.6rem 1rem; transition: all 0.3s ease; }
+        .dropdown-item:hover { background: #f1f5f9; }
+        
+        .search-box {
+            display: flex; gap: 10px; align-items: center;
+        }
+        .search-box input {
+            padding: 0.6rem 1rem; border: 2px solid #e2e8f0; border-radius: 8px;
+            transition: all 0.3s ease; width: 250px;
+        }
+        .search-box input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard/<%= user.role %>">
+                <i class="fas fa-hospital"></i> Sistem RS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <% if (user.role === 'admin') { %>
+                        <li class="nav-item"><a class="nav-link" href="/dashboard/admin"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/doctors"><i class="fas fa-user-md"></i> Dokter</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="/patients"><i class="fas fa-users"></i> Pasien</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/appointments"><i class="fas fa-calendar-check"></i> Janji Temu</a></li>
+                    <% } else if (user.role === 'doctor') { %>
+                        <li class="nav-item"><a class="nav-link" href="/dashboard/doctor"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/appointments"><i class="fas fa-calendar-check"></i> Janji Temu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/records"><i class="fas fa-notes-medical"></i> Rekam Medis</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/prescriptions"><i class="fas fa-prescription"></i> Resep</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/labs"><i class="fas fa-flask"></i> Lab</a></li>
+                    <% } else if (user.role === 'patient') { %>
+                        <li class="nav-item"><a class="nav-link" href="/dashboard/patient"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/appointments"><i class="fas fa-calendar-check"></i> Janji Temu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/records"><i class="fas fa-notes-medical"></i> Rekam Medis</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/prescriptions"><i class="fas fa-prescription"></i> Resep</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/labs"><i class="fas fa-flask"></i> Lab</a></li>
+                    <% } %>
+                    <li class="nav-item dropdown ms-2">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <span class="user-avatar"><%= user.name.charAt(0).toUpperCase() %></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text"><strong><%= user.name %></strong><br><small class="text-muted"><%= user.role %></small></span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt text-danger"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container-custom">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h1 class="display-6 fw-bold">
+                    <i class="fas fa-users text-primary"></i> Daftar Pasien
+                </h1>
+                <p class="text-muted">Kelola data pasien</p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <form action="/patients" method="GET" class="search-box">
+                    <input type="text" name="search" placeholder="Cari pasien..." value="<%= keyword || '' %>">
+                    <button type="submit" class="btn-custom btn-primary-custom btn-sm-custom">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                <% if (user.role === 'admin') { %>
+                    <a href="/patients/add" class="btn-custom btn-primary-custom">
+                        <i class="fas fa-plus"></i> Tambah Pasien
+                    </a>
+                <% } %>
+                <a href="/dashboard/<%= user.role %>" class="btn-custom btn-secondary-custom">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </a>
+            </div>
+        </div>
+        
+        <div class="card-custom">
+            <div class="table-responsive">
+                <table class="table-custom">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nama</th>
+                            <th>NIK</th>
+                            <th>Email</th>
+                            <th>Telepon</th>
+                            <th>Tanggal Lahir</th>
+                            <th>Alamat</th>
+                            <% if (user.role === 'admin') { %>
+                                <th>Aksi</th>
+                            <% } %>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (patients && patients.length > 0) { %>
+                            <% patients.forEach((patient, index) => { %>
+                                <tr>
+                                    <td><%= index + 1 %></td>
+                                    <td><strong><%= patient.name %></strong></td>
+                                    <td><%= patient.nik || '-' %></td>
+                                    <td><%= patient.email || '-' %></td>
+                                    <td><%= patient.phone || '-' %></td>
+                                    <td><%= patient.birthDate || '-' %></td>
+                                    <td><%= patient.address || '-' %></td>
+                                    <% if (user.role === 'admin') { %>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <a href="/patients/edit/<%= patient.id %>" 
+                                                   class="btn-custom btn-warning-custom btn-sm-custom">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="/patients/delete/<%= patient.id %>" 
+                                                   class="btn-custom btn-danger-custom btn-sm-custom"
+                                                   onclick="return confirm('Yakin ingin menghapus pasien ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    <% } %>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="<%= user.role === 'admin' ? 8 : 7 %>" class="text-center py-4">
+                                    <i class="fas fa-users fa-3x text-muted mb-3 d-block"></i>
+                                    <p class="text-muted">Belum ada data pasien</p>
+                                    <% if (user.role === 'admin') { %>
+                                        <a href="/patients/add" class="btn-custom btn-primary-custom btn-sm-custom">
+                                            <i class="fas fa-plus"></i> Tambah Pasien
+                                        </a>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

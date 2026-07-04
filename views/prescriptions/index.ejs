@@ -1,0 +1,67 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+    <h1>Resep Obat</h1>
+
+    <a href="/prescriptions/add"
+       class="btn btn-primary mb-3">
+       Tambah Resep
+    </a>
+
+    <table class="table table-bordered">
+
+        <thead>
+
+            <tr>
+                <th>Pasien</th>
+                <th>Dokter</th>
+                <th>Nama Obat</th>
+                <th>Dosis</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        <% prescriptions.forEach(item => { %>
+
+            <tr>
+
+                <td><%= item.patientName %></td>
+
+                <td><%= item.doctorName %></td>
+
+                <td><%= item.medicine %></td>
+
+                <td><%= item.dosage %></td>
+
+                <td><%= item.notes %></td>
+
+                <td>
+
+                    <a href="/prescriptions/edit/<%= item.id %>"
+                       class="btn btn-warning btn-sm">
+                       Edit
+                    </a>
+
+                    <a href="/prescriptions/delete/<%= item.id %>"
+                       class="btn btn-danger btn-sm">
+                       Hapus
+                    </a>
+
+                </td>
+
+            </tr>
+
+        <% }) %>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<%- include('../partials/footer') %>

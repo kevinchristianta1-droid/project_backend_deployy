@@ -1,0 +1,122 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                <%= prescription ? "Edit Resep" : "Tambah Resep" %>
+            </h3>
+
+            <form action="<%= prescription ? '/prescriptions/update/' + prescription.id : '/prescriptions/add' %>" method="POST">
+
+                <!-- PASIEN -->
+                <div class="mb-3">
+
+                    <label>Pasien</label>
+
+                    <select
+                        id="patientSelect"
+                        name="patientName"
+                        class="form-control"
+                        required>
+
+                        <% patients.forEach(patient => { %>
+
+                            <option
+                                value="<%= patient.name %>"
+                                data-email="<%= patient.email %>"
+                                <%= prescription && prescription.patientName === patient.name ? "selected" : "" %>>
+
+                                <%= patient.name %>
+
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+                <!-- Hidden Email Pasien -->
+                <input
+                    type="hidden"
+                    id="patientEmail"
+                    name="patientEmail"
+                    value="<%= prescription ? (prescription.patientEmail || '') : '' %>">
+
+                <!-- NAMA OBAT -->
+                <div class="mb-3">
+
+                    <label>Nama Obat</label>
+
+                    <input
+                        type="text"
+                        name="medicine"
+                        class="form-control"
+                        value="<%= prescription ? prescription.medicine : '' %>"
+                        required>
+
+                </div>
+
+                <!-- DOSIS -->
+                <div class="mb-3">
+
+                    <label>Dosis</label>
+
+                    <input
+                        type="text"
+                        name="dosage"
+                        class="form-control"
+                        value="<%= prescription ? prescription.dosage : '' %>"
+                        required>
+
+                </div>
+
+                <!-- KETERANGAN -->
+                <div class="mb-3">
+
+                    <label>Keterangan</label>
+
+                    <textarea
+                        name="notes"
+                        class="form-control"><%= prescription ? prescription.notes : '' %></textarea>
+
+                </div>
+
+                <button class="btn btn-primary">
+
+                    Simpan
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const patientSelect = document.getElementById("patientSelect");
+const patientEmail = document.getElementById("patientEmail");
+
+function setPatientEmail() {
+
+    const option = patientSelect.options[patientSelect.selectedIndex];
+
+    patientEmail.value = option.dataset.email || "";
+
+}
+
+setPatientEmail();
+
+patientSelect.addEventListener("change", setPatientEmail);
+
+</script>
+
+<%- include('../partials/footer') %>

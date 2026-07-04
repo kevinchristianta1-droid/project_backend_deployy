@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">📊 Statistik Rumah Sakit</h3>
+        </div>
+
+        <div class="card-body">
+
+            <canvas id="chart" height="100"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const doctorCount = <%- JSON.stringify(doctorCount) %>;
+const patientCount = <%- JSON.stringify(patientCount) %>;
+const appointmentCount = <%- JSON.stringify(appointmentCount) %>;
+const prescriptionCount = <%- JSON.stringify(prescriptionCount) %>;
+
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Dokter',
+            'Pasien',
+            'Konsultasi',
+            'Resep Obat'
+        ],
+
+        datasets: [{
+
+            label: 'Jumlah Data',
+
+            data: [
+                doctorCount,
+                patientCount,
+                appointmentCount,
+                prescriptionCount
+            ],
+
+            backgroundColor: [
+                '#0d6efd',
+                '#198754',
+                '#ffc107',
+                '#dc3545'
+            ],
+
+            borderColor: [
+                '#0d6efd',
+                '#198754',
+                '#ffc107',
+                '#dc3545'
+            ],
+
+            borderWidth: 1
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: true
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    stepSize: 1
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+<%- include('partials/footer') %>

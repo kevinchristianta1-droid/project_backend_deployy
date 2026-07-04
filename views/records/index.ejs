@@ -1,0 +1,71 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+<h2>Rekam Medis</h2>
+
+<a href="/records/add"
+class="btn btn-primary mb-3">
+
+Tambah Rekam Medis
+
+</a>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+<th>Pasien</th>
+<th>Dokter</th>
+<th>Diagnosa</th>
+<th>Tindakan</th>
+<th>Aksi</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<% records.forEach(record => { %>
+
+<tr>
+
+<td><%= record.patientName %></td>
+
+<td><%= record.doctorName %></td>
+
+<td><%= record.diagnosis %></td>
+
+<td><%= record.treatment %></td>
+<td>
+
+<a
+href="/records/edit/<%= record.id %>"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a
+href="/records/delete/<%= record.id %>"
+class="btn btn-danger btn-sm">
+
+Hapus
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+<%- include('../partials/footer') %>

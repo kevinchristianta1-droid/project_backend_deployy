@@ -1,0 +1,117 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4>Upload Hasil Laboratorium</h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form action="/labs/upload" method="POST" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Pasien
+                            </label>
+
+                            <select id="patientSelect" class="form-control" required>
+
+                                <option value="">-- Pilih Pasien --</option>
+
+                                <% patients.forEach(patient => { %>
+
+                                    <option
+                                        value="<%= patient.email %>"
+                                        data-name="<%= patient.name %>">
+
+                                        <%= patient.name %>
+
+                                    </option>
+
+                                <% }) %>
+
+                            </select>
+
+                        </div>
+
+                        <input
+                            type="hidden"
+                            id="patientName"
+                            name="patientName">
+
+                        <input
+                            type="hidden"
+                            id="patientEmail"
+                            name="patientEmail">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                File Hasil Lab
+                            </label>
+
+                            <input
+                                type="file"
+                                name="labFile"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-success">
+
+                            Upload
+
+                        </button>
+
+                        <a
+                            href="/labs"
+                            class="btn btn-secondary">
+
+                            Kembali
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const patientSelect = document.getElementById("patientSelect");
+
+patientSelect.addEventListener("change", function(){
+
+    const option = this.options[this.selectedIndex];
+
+    document.getElementById("patientName").value =
+        option.dataset.name;
+
+    document.getElementById("patientEmail").value =
+        option.value;
+
+});
+
+</script>
+
+<%- include('../partials/footer') %>

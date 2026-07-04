@@ -1,0 +1,109 @@
+```ejs
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                <%= record ? "Edit Rekam Medis" : "Tambah Rekam Medis" %>
+            </h3>
+
+            <form action="<%= record ? '/records/update/' + record.id : '/records/add' %>" method="POST">
+
+                <!-- PASIEN -->
+                <div class="mb-3">
+
+                    <label>Pasien</label>
+
+                    <select
+                        id="patientSelect"
+                        name="patientName"
+                        class="form-control"
+                        required>
+
+                        <% patients.forEach(patient => { %>
+
+                            <option
+                                value="<%= patient.name %>"
+                                data-email="<%= patient.email %>"
+                                <%= record && record.patientName === patient.name ? "selected" : "" %>>
+
+                                <%= patient.name %>
+
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+                <!-- Hidden Patient Email -->
+                <input
+                    type="hidden"
+                    id="patientEmail"
+                    name="patientEmail"
+                    value="<%= record ? (record.patientEmail || '') : '' %>">
+
+                <!-- Diagnosa -->
+                <div class="mb-3">
+
+                    <label>Diagnosa</label>
+
+                    <textarea
+                        name="diagnosis"
+                        class="form-control"
+                        required><%= record ? record.diagnosis : '' %></textarea>
+
+                </div>
+
+                <!-- Tindakan -->
+                <div class="mb-3">
+
+                    <label>Tindakan</label>
+
+                    <textarea
+                        name="treatment"
+                        class="form-control"
+                        required><%= record ? record.treatment : '' %></textarea>
+
+                </div>
+
+                <button class="btn btn-success">
+
+                    Simpan
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const patientSelect = document.getElementById("patientSelect");
+const patientEmail = document.getElementById("patientEmail");
+
+function updatePatientEmail(){
+
+    const option = patientSelect.options[patientSelect.selectedIndex];
+
+    patientEmail.value = option.dataset.email || "";
+
+}
+
+updatePatientEmail();
+
+patientSelect.addEventListener("change", updatePatientEmail);
+
+</script>
+
+<%- include('../partials/footer') %>
+```
